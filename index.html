@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative AI Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #ec4899;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 15px 30px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .tab-button:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .module {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .module.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .architecture-item {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .architecture-item:hover {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .architecture-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .architecture-item.selected {
+            border-color: var(--accent-color);
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.2));
+        }
+
+        .diagram-container {
+            background: rgba(15, 23, 42, 0.5);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .diagram {
+            min-width: 600px;
+            margin: 0 auto;
+        }
+
+        .diagram-box {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px;
+            text-align: center;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .diagram-arrow {
+            display: inline-block;
+            margin: 0 10px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .feature-list li {
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateX(5px);
+        }
+
+        .interactive-demo {
+            background: rgba(99, 102, 241, 0.05);
+            border: 2px dashed var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .demo-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .demo-button:active {
+            transform: scale(0.98);
+        }
+
+        .demo-output {
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .badge-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .flow-number {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .flow-content {
+            flex: 1;
+            background: rgba(99, 102, 241, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .code-block {
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .split-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .split-panel {
+            background: rgba(99, 102, 241, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .split-panel h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .split-view {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+
+            .architecture-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.5s ease;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 1px dotted var(--primary-color);
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            padding: 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Generative AI Learning Platform</h1>
+            <p class="subtitle">Master the fundamentals of Large Language Models, Fine-Tuning, and RAG Systems</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="switchModule('llm-types')">
+                Core LLM Types
+            </button>
+            <button class="tab-button" onclick="switchModule('fine-tuning')">
+                Fine-Tuning Methods
+            </button>
+            <button class="tab-button" onclick="switchModule('rag-comparison')">
+                RAG Systems
+            </button>
+        </div>
+
+        <!-- Module 1: Core LLM Types and Architectures -->
+        <div id="llm-types" class="module active">
+            <div class="card">
+                <h2>🧠 Core LLM Types and Architectures</h2>
+                <p>Large Language Models (LLMs) are neural networks trained on vast amounts of text data to understand and generate human-like text. Different architectures serve different purposes and have unique strengths.</p>
+
+                <h3>Primary Architecture Types</h3>
+                
+                <div class="architecture-grid">
+                    <div class="architecture-item" onclick="showArchitectureDetails('encoder')">
+                        <h4>🔍 Encoder-Only (BERT-style)</h4>
+                        <p>Bidirectional understanding, excellent for classification and analysis tasks.</p>
+                        <span class="badge badge-primary">Understanding</span>
+                        <span class="badge badge-success">Classification</span>
+                    </div>
+
+                    <div class="architecture-item" onclick="showArchitectureDetails('decoder')">
+                        <h4>✍️ Decoder-Only (GPT-style)</h4>
+                        <p>Autoregressive generation, ideal for text completion and creative tasks.</p>
+                        <span class="badge badge-primary">Generation</span>
+                        <span class="badge badge-success">Completion</span>
+                    </div>
+
+                    <div class="architecture-item" onclick="showArchitectureDetails('encoder-decoder')">
+                        <h4>🔄 Encoder-Decoder (T5-style)</h4>
+                        <p>Combined approach, perfect for translation and transformation tasks.</p>
+                        <span class="badge badge-primary">Translation</span>
+                        <span class="badge badge-success">Transformation</span>
+                    </div>
+                </div>
+
+                <div id="architecture-details" class="diagram-container" style="display: none;">
+                    <h3 id="detail-title"></h3>
+                    <div id="detail-content"></div>
+                </div>
+
+                <h3>Transformer Architecture Fundamentals</h3>
+                
+                <div class="diagram-container">
+                    <div class="diagram">
+                        <div style="text-align: center;">
+                            <div class="diagram-box" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                                Input Text Tokens
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box">
+                                Embedding Layer<br>
+                                <small>Convert tokens to vectors</small>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box">
+                                Positional Encoding<br>
+                                <small>Add position information</small>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box" style="border-color: #ec4899;">
+                                Multi-Head Attention<br>
+                                <small>Learn relationships</small>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box">
+                                Feed-Forward Network<br>
+                                <small>Process representations</small>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                Output Predictions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Key Components Explained</h3>
+                
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <strong>Self-Attention Mechanism</strong>
+                            <p>Allows the model to weigh the importance of different words in context. Each token attends to all other tokens to understand relationships and dependencies.</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <strong>Multi-Head Attention</strong>
+                            <p>Multiple attention mechanisms run in parallel, each learning different aspects of the relationships between tokens (syntax, semantics, etc.).</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <strong>Feed-Forward Networks</strong>
+                            <p>Dense neural networks that process the attention outputs independently for each position, adding non-linear transformations.</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">4</div>
+                        <div class="flow-content">
+                            <strong>Layer Normalization & Residual Connections</strong>
+                            <p>Stabilize training and allow gradients to flow through deep networks by normalizing and adding skip connections.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Popular LLM Models Comparison</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Architecture</th>
+                            <th>Parameters</th>
+                            <th>Best Use Cases</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>GPT-4</strong></td>
+                            <td>Decoder-Only</td>
+                            <td>~1.7T (estimated)</td>
+                            <td>General purpose, reasoning, creative writing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BERT</strong></td>
+                            <td>Encoder-Only</td>
+                            <td>110M - 340M</td>
+                            <td>Text classification, NER, sentiment analysis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>T5</strong></td>
+                            <td>Encoder-Decoder</td>
+                            <td>60M - 11B</td>
+                            <td>Translation, summarization, Q&A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LLaMA 2</strong></td>
+                            <td>Decoder-Only</td>
+                            <td>7B - 70B</td>
+                            <td>Open-source applications, research</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Claude</strong></td>
+                            <td>Decoder-Only</td>
+                            <td>Undisclosed</td>
+                            <td>Long context, analysis, safety-focused tasks</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>💡 Key Insight:</strong> The choice of architecture depends on your task. Encoder models excel at understanding, decoder models at generation, and encoder-decoder models at transformation tasks.
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: Fine-Tuning Methodologies -->
+        <div id="fine-tuning" class="module">
+            <div class="card">
+                <h2>🎯 LLM Fine-Tuning Methodologies</h2>
+                <p>Fine-tuning adapts pre-trained models to specific tasks or domains. Modern techniques make this process more efficient and accessible.</p>
+
+                <h3>Fine-Tuning Approaches Spectrum</h3>
+
+                <div class="diagram-container">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                            <div class="diagram-box" style="flex: 1; min-width: 200px;">
+                                <strong>Full Fine-Tuning</strong><br>
+                                <span class="badge badge-warning">High Cost</span><br>
+                                <small>Update all parameters</small>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box" style="flex: 1; min-width: 200px; border-color: #ec4899;">
+                                <strong>LoRA</strong><br>
+                                <span class="badge badge-primary">Efficient</span><br>
+                                <small>Low-rank adaptation</small>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box" style="flex: 1; min-width: 200px; border-color: #10b981;">
+                                <strong>QLoRA</strong><br>
+                                <span class="badge badge-success">Most Efficient</span><br>
+                                <small>Quantized LoRA</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Full Fine-Tuning</h3>
+                <div class="split-view">
+                    <div class="split-panel">
+                        <h4>✅ Advantages</h4>
+                        <ul class="feature-list">
+                            <li>Maximum adaptation capability</li>
+                            <li>Can learn complex task-specific patterns</li>
+                            <li>Best performance on target task</li>
+                            <li>Complete model customization</li>
+                        </ul>
+                    </div>
+                    <div class="split-panel">
+                        <h4>❌ Disadvantages</h4>
+                        <ul class="feature-list">
+                            <li>Requires massive computational resources</li>
+                            <li>High memory requirements (100GB+ for large models)</li>
+                            <li>Long training times (days to weeks)</li>
+                            <li>Risk of catastrophic forgetting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <strong>Full Fine-Tuning Process:</strong><br><br>
+                    1. Load pre-trained model (all layers trainable)<br>
+                    2. Prepare task-specific dataset<br>
+                    3. Train ALL model parameters<br>
+                    4. Save entire model checkpoint<br><br>
+                    <span class="highlight">Memory Required:</span> ~4x model size (model + gradients + optimizer states)
+                </div>
+
+                <h3>LoRA (Low-Rank Adaptation)</h3>
+                <p>LoRA freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture. This dramatically reduces the number of trainable parameters.</p>
+
+                <div class="diagram-container">
+                    <h4 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">LoRA Architecture</h4>
+                    <div style="text-align: center;">
+                        <div class="diagram-box" style="display: inline-block; margin: 10px;">
+                            Pre-trained Weight Matrix W<br>
+                            <span class="badge badge-warning">Frozen</span>
+                        </div>
+                        <div style="margin: 20px 0;">+</div>
+                        <div style="display: inline-block;">
+                            <div class="diagram-box" style="background: rgba(236, 72, 153, 0.2);">
+                                Low-Rank Matrix A<br>
+                                <small>(d × r)</small>
+                            </div>
+                            <div class="diagram-arrow">×</div>
+                            <div class="diagram-box" style="background: rgba(236, 72, 153, 0.2);">
+                                Low-Rank Matrix B<br>
+                                <small>(r × k)</small>
+                            </div>
+                        </div>
+                        <div style="margin: 20px 0;">=</div>
+                        <div class="diagram-box" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            Adapted Output<br>
+                            <span class="badge badge-success">Trainable</span>
+                        </div>
+                    </div>
+                    <div class="info-box" style="margin-top: 20px;">
+                        <strong>Formula:</strong> h = W₀x + BAx, where W₀ is frozen and B, A are trainable low-rank matrices
+                    </div>
+                </div>
+
+                <div class="split-view">
+                    <div class="split-panel">
+                        <h4>Key Parameters</h4>
+                        <ul class="feature-list">
+                            <li><strong>Rank (r):</strong> Typically 4-64, controls adaptation capacity</li>
+                            <li><strong>Alpha (α):</strong> Scaling factor, usually 16-32</li>
+                            <li><strong>Target Modules:</strong> Query, Key, Value projections</li>
+                            <li><strong>Dropout:</strong> Regularization, typically 0.05-0.1</li>
+                        </ul>
+                    </div>
+                    <div class="split-panel">
+                        <h4>Benefits</h4>
+                        <ul class="feature-list">
+                            <li>Reduces trainable parameters by 10,000x</li>
+                            <li>3x faster training than full fine-tuning</li>
+                            <li>No additional inference latency</li>
+                            <li>Easy to swap between tasks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <h4>🎮 Interactive LoRA Parameter Calculator</h4>
+                    <p>Adjust parameters to see the impact on trainable parameters:</p>
+                    <div class="demo-controls">
+                        <div>
+                            <label>Model Size: <span id="model-size-value">7B</span></label><br>
+                            <input type="range" id="model-size" min="1" max="70" value="7" oninput="calculateLoRA()">
+                        </div>
+                        <div>
+                            <label>LoRA Rank: <span id="rank-value">8</span></label><br>
+                            <input type="range" id="lora-rank" min="1" max="64" value="8" oninput="calculateLoRA()">
+                        </div>
+                    </div>
+                    <div class="demo-output" id="lora-output">
+                        <div>Total Parameters: <span class="highlight">7,000,000,000</span></div>
+                        <div>Trainable Parameters: <span class="highlight">4,194,304</span></div>
+                        <div>Reduction: <span class="highlight">99.94%</span></div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0.06%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>QLoRA (Quantized LoRA)</h3>
+                <p>QLoRA extends LoRA by quantizing the base model to 4-bit precision while keeping LoRA adapters in higher precision. This enables fine-tuning of massive models on consumer hardware.</p>
+
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <strong>4-bit NormalFloat Quantization</strong>
+                            <p>Base model weights are quantized to 4-bit using a novel NF4 data type optimized for normally distributed weights.</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <strong>Double Quantization</strong>
+                            <p>Quantization constants themselves are quantized to save additional memory (reduces memory footprint by ~0.37 bits per parameter).</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <strong>Paged Optimizers</strong>
+                            <p>Uses NVIDIA unified memory to handle memory spikes during training by automatically offloading to CPU RAM when needed.</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">4</div>
+                        <div class="flow-content">
+                            <strong>LoRA Adapters</strong>
+                            <p>Low-rank adapters are trained in 16-bit precision for optimal performance while base model remains quantized.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Comparison: LoRA vs QLoRA</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>LoRA</th>
+                            <th>QLoRA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Base Model Precision</strong></td>
+                            <td>16-bit (FP16/BF16)</td>
+                            <td>4-bit (NF4)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Memory for 7B Model</strong></td>
+                            <td>~14 GB</td>
+                            <td>~5 GB</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Memory for 65B Model</strong></td>
+                            <td>~130 GB</td>
+                            <td>~48 GB</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Training Speed</strong></td>
+                            <td>Fast</td>
+                            <td>Slightly slower (quantization overhead)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Performance</strong></td>
+                            <td>Excellent</td>
+                            <td>Nearly identical to LoRA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hardware Requirements</strong></td>
+                            <td>High-end GPU (A100)</td>
+                            <td>Consumer GPU (RTX 3090/4090)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best For</strong></td>
+                            <td>When you have sufficient GPU memory</td>
+                            <td>Limited GPU memory, larger models</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important Consideration:</strong> While QLoRA enables training larger models on smaller hardware, there is a slight computational overhead due to quantization/dequantization operations during forward and backward passes.
+                </div>
+
+                <h3>Other Fine-Tuning Techniques</h3>
+
+                <div class="architecture-grid">
+                    <div class="architecture-item">
+                        <h4>Prefix Tuning</h4>
+                        <p>Prepends trainable continuous vectors to each layer, keeping model frozen.</p>
+                        <span class="badge badge-primary">0.1% parameters</span>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>Adapter Layers</h4>
+                        <p>Inserts small bottleneck layers between transformer blocks.</p>
+                        <span class="badge badge-primary">2-4% parameters</span>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>Prompt Tuning</h4>
+                        <p>Only tunes soft prompt embeddings while freezing the entire model.</p>
+                        <span class="badge badge-primary">0.01% parameters</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Choosing the Right Method:</strong> Use full fine-tuning for maximum performance with unlimited resources, LoRA for efficient training with good GPUs, and QLoRA when working with limited hardware or very large models.
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: RAG Comparison -->
+        <div id="rag-comparison" class="module">
+            <div class="card">
+                <h2>🔍 RAG Systems: Standard vs Agentic</h2>
+                <p>Retrieval-Augmented Generation (RAG) combines language models with external knowledge retrieval. Agentic RAG takes this further with autonomous decision-making capabilities.</p>
+
+                <h3>What is RAG?</h3>
+                <div class="info-box">
+                    <strong>Core Concept:</strong> RAG enhances LLM responses by retrieving relevant information from external knowledge bases before generating answers. This grounds responses in factual data and reduces hallucinations.
+                </div>
+
+                <div class="split-view">
+                    <div class="split-panel" style="border: 3px solid var(--primary-color);">
+                        <h4>📚 Standard RAG</h4>
+                        <p><strong>Linear, Single-Pass Retrieval</strong></p>
+                        
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <div class="flow-number">1</div>
+                                <div class="flow-content">
+                                    <strong>Query Processing</strong>
+                                    <p>User query is converted to embeddings</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">2</div>
+                                <div class="flow-content">
+                                    <strong>Single Retrieval</strong>
+                                    <p>Vector similarity search retrieves top-k documents</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">3</div>
+                                <div class="flow-content">
+                                    <strong>Context Assembly</strong>
+                                    <p>Retrieved documents are concatenated</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">4</div>
+                                <div class="flow-content">
+                                    <strong>Generation</strong>
+                                    <p>LLM generates response with context</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 20px;">Characteristics</h4>
+                        <ul class="feature-list">
+                            <li>Fixed retrieval strategy</li>
+                            <li>Single-pass execution</li>
+                            <li>No self-correction</li>
+                            <li>Deterministic flow</li>
+                            <li>Fast and predictable</li>
+                        </ul>
+                    </div>
+
+                    <div class="split-panel" style="border: 3px solid var(--accent-color);">
+                        <h4>🤖 Agentic RAG</h4>
+                        <p><strong>Autonomous, Multi-Step Reasoning</strong></p>
+                        
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <div class="flow-number">1</div>
+                                <div class="flow-content">
+                                    <strong>Query Analysis</strong>
+                                    <p>Agent analyzes query complexity and plans approach</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">2</div>
+                                <div class="flow-content">
+                                    <strong>Iterative Retrieval</strong>
+                                    <p>Multiple retrieval rounds with query refinement</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">3</div>
+                                <div class="flow-content">
+                                    <strong>Tool Selection</strong>
+                                    <p>Agent chooses appropriate tools (search, calculator, APIs)</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">4</div>
+                                <div class="flow-content">
+                                    <strong>Reasoning & Validation</strong>
+                                    <p>Agent validates information and reasons about next steps</p>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-number">5</div>
+                                <div class="flow-content">
+                                    <strong>Synthesis</strong>
+                                    <p>Generates comprehensive response from multiple sources</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 20px;">Characteristics</h4>
+                        <ul class="feature-list">
+                            <li>Dynamic retrieval strategy</li>
+                            <li>Multi-step reasoning</li>
+                            <li>Self-correction capability</li>
+                            <li>Tool use and orchestration</li>
+                            <li>Adaptive and intelligent</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Detailed Comparison</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Standard RAG</th>
+                            <th>Agentic RAG</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Retrieval Strategy</strong></td>
+                            <td>Single-pass, fixed top-k retrieval</td>
+                            <td>Multi-pass, adaptive retrieval with query refinement</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Decision Making</strong></td>
+                            <td>Predefined pipeline</td>
+                            <td>Autonomous agent decides next actions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Query Handling</strong></td>
+                            <td>Processes query as-is</td>
+                            <td>Decomposes complex queries into sub-questions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tool Usage</strong></td>
+                            <td>Limited to vector search</td>
+                            <td>Multiple tools: search, APIs, calculators, code execution</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Error Handling</strong></td>
+                            <td>No self-correction</td>
+                            <td>Can detect errors and retry with different strategies</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Context Management</strong></td>
+                            <td>Fixed context window</td>
+                            <td>Dynamic context with memory and planning</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Latency</strong></td>
+                            <td>Low (single retrieval + generation)</td>
+                            <td>Higher (multiple LLM calls and retrievals)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>Lower (fewer API calls)</td>
+                            <td>Higher (multiple reasoning steps)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Accuracy</strong></td>
+                            <td>Good for simple queries</td>
+                            <td>Superior for complex, multi-hop reasoning</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transparency</strong></td>
+                            <td>Limited visibility into process</td>
+                            <td>Full reasoning trace and decision log</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Architecture Diagrams</h3>
+
+                <div class="diagram-container">
+                    <h4 style="color: var(--primary-color);">Standard RAG Architecture</h4>
+                    <div class="diagram">
+                        <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;">
+                            <div class="diagram-box">User Query</div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">Embedding Model</div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box" style="border-color: #ec4899;">Vector DB Search</div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">Top-K Docs</div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">LLM</div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box" style="border-color: #10b981;">Response</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <h4 style="color: var(--accent-color);">Agentic RAG Architecture</h4>
+                    <div class="diagram">
+                        <div style="text-align: center;">
+                            <div class="diagram-box">User Query</div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">
+                                Agent Planner<br>
+                                <small>Analyzes & Plans</small>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
+                                <div class="diagram-box" style="border-color: #ec4899;">
+                                    Retrieval Tool<br>
+                                    <small>Vector Search</small>
+                                </div>
+                                <div class="diagram-box" style="border-color: #ec4899;">
+                                    Web Search<br>
+                                    <small>External APIs</small>
+                                </div>
+                                <div class="diagram-box" style="border-color: #ec4899;">
+                                    Calculator<br>
+                                    <small>Computation</small>
+                                </div>
+                                <div class="diagram-box" style="border-color: #ec4899;">
+                                    Code Executor<br>
+                                    <small>Run Code</small>
+                                </div>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box" style="background: rgba(236, 72, 153, 0.2);">
+                                Reasoning Engine<br>
+                                <small>Validates & Decides Next Step</small>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                <div class="diagram-box">Memory</div>
+                                <div class="diagram-arrow">↔</div>
+                                <div class="diagram-box" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                                    LLM<br>
+                                    <small>Synthesis</small>
+                                </div>
+                            </div>
+                            <div class="diagram-arrow">↓</div>
+                            <div class="diagram-box" style="border-color: #10b981;">Final Response</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Use Case Examples</h3>
+
+                <div class="interactive-demo">
+                    <h4>📋 When to Use Each Approach</h4>
+                    
+                    <div class="split-view" style="margin-top: 20px;">
+                        <div class="split-panel">
+                            <h4>Standard RAG Best For:</h4>
+                            <ul class="feature-list">
+                                <li><strong>Simple Q&A:</strong> "What is the capital of France?"</li>
+                                <li><strong>Document Search:</strong> "Find information about product X"</li>
+                                <li><strong>FAQ Systems:</strong> Straightforward customer support</li>
+                                <li><strong>Low Latency:</strong> Real-time chat applications</li>
+                                <li><strong>Cost Sensitive:</strong> High-volume, simple queries</li>
+                            </ul>
+                        </div>
+
+                        <div class="split-panel">
+                            <h4>Agentic RAG Best For:</h4>
+                            <ul class="feature-list">
+                                <li><strong>Complex Research:</strong> "Compare market trends across 5 years"</li>
+                                <li><strong>Multi-Step Tasks:</strong> "Analyze data and create report"</li>
+                                <li><strong>Verification Needed:</strong> Medical or legal queries</li>
+                                <li><strong>Tool Integration:</strong> Requires calculations or API calls</li>
+                                <li><strong>High Accuracy:</strong> Critical decision-making scenarios</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Key Components Breakdown</h3>
+
+                <div class="architecture-grid">
+                    <div class="architecture-item">
+                        <h4>🔍 Retrieval</h4>
+                        <p><strong>Standard:</strong> Single vector similarity search</p>
+                        <p><strong>Agentic:</strong> Multi-strategy retrieval with reranking and filtering</p>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>🧠 Reasoning</h4>
+                        <p><strong>Standard:</strong> Direct generation from context</p>
+                        <p><strong>Agentic:</strong> Chain-of-thought reasoning with validation</p>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>🔧 Tools</h4>
+                        <p><strong>Standard:</strong> Vector database only</p>
+                        <p><strong>Agentic:</strong> Multiple tools orchestrated by agent</p>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>💾 Memory</h4>
+                        <p><strong>Standard:</strong> Stateless, no conversation history</p>
+                        <p><strong>Agentic:</strong> Short and long-term memory with context management</p>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>🎯 Planning</h4>
+                        <p><strong>Standard:</strong> Fixed pipeline execution</p>
+                        <p><strong>Agentic:</strong> Dynamic planning with goal decomposition</p>
+                    </div>
+
+                    <div class="architecture-item">
+                        <h4>✅ Validation</h4>
+                        <p><strong>Standard:</strong> No built-in validation</p>
+                        <p><strong>Agentic:</strong> Self-critique and error correction</p>
+                    </div>
+                </div>
+
+                <h3>Performance Metrics Comparison</h3>
+
+                <div class="code-block">
+                    <strong>Typical Performance Characteristics:</strong><br><br>
+                    
+                    <span class="highlight">Standard RAG:</span><br>
+                    • Latency: 200-500ms<br>
+                    • API Calls: 1-2 (embedding + generation)<br>
+                    • Accuracy (simple): 85-90%<br>
+                    • Accuracy (complex): 60-70%<br>
+                    • Cost per query: $0.001-0.005<br><br>
+                    
+                    <span class="highlight">Agentic RAG:</span><br>
+                    • Latency: 2-10 seconds<br>
+                    • API Calls: 5-20 (multiple reasoning steps)<br>
+                    • Accuracy (simple): 90-95%<br>
+                    • Accuracy (complex): 85-95%<br>
+                    • Cost per query: $0.01-0.10
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Trade-offs:</strong> Agentic RAG provides superior accuracy and capabilities but at the cost of increased latency, complexity, and expense. Choose based on your specific requirements for accuracy, speed, and budget.
+                </div>
+
+                <h3>Implementation Frameworks</h3>
+
+                <div class="split-view">
+                    <div class="split-panel">
+                        <h4>Standard RAG</h4>
+                        <ul class="feature-list">
+                            <li><strong>LangChain:</strong> Simple RAG chains</li>
+                            <li><strong>LlamaIndex:</strong> Document indexing and retrieval</li>
+                            <li><strong>Haystack:</strong> Production RAG pipelines</li>
+                            <li><strong>Weaviate/Pinecone:</strong> Vector databases</li>
+                        </ul>
+                    </div>
+
+                    <div class="split-panel">
+                        <h4>Agentic RAG</h4>
+                        <ul class="feature-list">
+                            <li><strong>LangGraph:</strong> Agent workflows with state</li>
+                            <li><strong>AutoGPT:</strong> Autonomous agents</li>
+                            <li><strong>CrewAI:</strong> Multi-agent systems</li>
+                            <li><strong>Semantic Kernel:</strong> Agent orchestration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Future Direction:</strong> The field is moving toward hybrid approaches that combine the efficiency of standard RAG with selective agentic capabilities, activating advanced reasoning only when needed based on query complexity.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Module switching
+        function switchModule(moduleId) {
+            // Hide all modules
+            document.querySelectorAll('.module').forEach(module => {
+                module.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected module
+            document.getElementById(moduleId).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Architecture details display
+        function showArchitectureDetails(type) {
+            const detailsDiv = document.getElementById('architecture-details');
+            const titleDiv = document.getElementById('detail-title');
+            const contentDiv = document.getElementById('detail-content');
+
+            // Remove selected class from all items
+            document.querySelectorAll('.architecture-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            // Add selected class to clicked item
+            event.currentTarget.classList.add('selected');
+
+            const details = {
+                'encoder': {
+                    title: 'Encoder-Only Architecture (BERT-style)',
+                    content: `
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <div class="flow-number">1</div>
+                                <div class="flow-content">
+                                    <strong>Bidirectional Context</strong>
+                                    <p>Processes entire input sequence simultaneously, allowing each token to attend to all other tokens in both directions.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-number">2</div>
+                                <div class="flow-content">
+                                    <strong>Masked Language Modeling</strong>
+                                    <p>Trained by masking random tokens and predicting them using surrounding context.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-number">3</div>
+                                <div class="flow-content">
+                                    <strong>Rich Representations</strong>
+                                    <p>Creates deep contextual embeddings perfect for understanding and classification tasks.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <strong>Best Use Cases:</strong> Sentiment analysis, named entity recognition, text classification, question answering (extractive), semantic search
+                        </div>
+                        <div class="code-block">
+                            <strong>Popular Models:</strong> BERT, RoBERTa, ALBERT, DistilBERT, DeBERTa
+                        </div>
+                    `
+                },
+                'decoder': {
+                    title: 'Decoder-Only Architecture (GPT-style)',
+                    content: `
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <div class="flow-number">1</div>
+                                <div class="flow-content">
+                                    <strong>Autoregressive Generation</strong>
+                                    <p>Generates text one token at a time, with each token only attending to previous tokens (causal masking).</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-number">2</div>
+                                <div class="flow-content">
+                                    <strong>Next Token Prediction</strong>
+                                    <p>Trained to predict the next token in a sequence, learning language patterns and structures.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-number">3</div>
+                                <div class="flow-content">
+                                    <strong>Flexible Generation</strong>
+                                    <p>Can generate arbitrary length text, making it ideal for creative and open-ended tasks.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <strong>Best Use Cases:</strong> Text generation, creative writing, code generation, conversational AI, completion tasks, instruction following
+                        </div>
+                        <div class="code-block">
+                            <strong>Popular Models:</strong> GPT-3, GPT-4, LLaMA, Mistral, Claude, PaLM
+                        </div>
+                    `
+                },
+                'encoder-decoder': {
+                    title: 'Encoder-Decoder Architecture (T5-style)',
+                    content: `
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <div class="flow-number">1</div>
+                                <div class="flow-content">
+                                    <strong>Encoder Processing</strong>
+                                    <p>Encoder reads and understands the input sequence bidirectionally, creating rich representations.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-number">2</div>
+                                <div class="flow-content">
+                                    <strong>Cross-Attention</strong>
+                                    <p>Decoder attends to encoder outputs while generating, combining understanding with generation.</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-number">3</div>
+                                <div class="flow-content">
+                                    <strong>Sequence-to-Sequence</strong>
+                                    <p>Transforms input sequences into output sequences of different lengths and structures.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <strong>Best Use Cases:</strong> Machine translation, text summarization, question answering (generative), text-to-text tasks, data transformation
+                        </div>
+                        <div class="code-block">
+                            <strong>Popular Models:</strong> T5, BART, mT5, PEGASUS, mBART
+                        </div>
+                    `
+                }
+            };
+
+            titleDiv.textContent = details[type].title;
+            contentDiv.innerHTML = details[type].content;
+            detailsDiv.style.display = 'block';
+            detailsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // LoRA Calculator
+        function calculateLoRA() {
+            const modelSize = parseFloat(document.getElementById('model-size').value);
+            const rank = parseInt(document.getElementById('lora-rank').value);
+
+            document.getElementById('model-size-value').textContent = modelSize + 'B';
+            document.getElementById('rank-value').textContent = rank;
+
+            // Simplified calculation
+            const totalParams = modelSize * 1e9;
+            const hiddenSize = 4096; // Approximate for 7B model, scales with size
+            const numLayers = Math.floor(modelSize * 4.5); // Rough approximation
+            const trainableParams = numLayers * 3 * hiddenSize * rank * 2; // 3 for Q,K,V; 2 for A and B matrices
+
+            const reduction = ((totalParams - trainableParams) / totalParams * 100).toFixed(2);
+            const percentTrainable = (trainableParams / totalParams * 100).toFixed(2);
+
+            document.getElementById('lora-output').innerHTML = `
+                <div>Total Parameters: <span class="highlight">${totalParams.toLocaleString()}</span></div>
+                <div>Trainable Parameters: <span class="highlight">${trainableParams.toLocaleString()}</span></div>
+                <div>Reduction: <span class="highlight">${reduction}%</span></div>
+                <div>Trainable: <span class="highlight">${percentTrainable}%</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${percentTrainable}%;"></div>
+                </div>
+            `;
+        }
+
+        // Initialize calculator
+        calculateLoRA();
+
+        // Add smooth scrolling for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add keyboard navigation for tabs
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                const tabs = Array.from(document.querySelectorAll('.tab-button'));
+                const activeIndex = tabs.findIndex(tab => tab.classList.contains('active'));
+                
+                let newIndex;
+                if (e.key === 'ArrowLeft') {
+                    newIndex = activeIndex > 0 ? activeIndex - 1 : tabs.length - 1;
+                } else {
+                    newIndex = activeIndex < tabs.length - 1 ? activeIndex + 1 : 0;
+                }
+                
+                tabs[newIndex].click();
+            }
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
